@@ -1,0 +1,740 @@
+package ofx
+
+import "core:c"
+
+// ofxKeySyms.h
+kOfxPropKeySym            :: "kOfxPropKeySym"
+kOfxPropKeyString         :: "kOfxPropKeyString"
+
+// Key symbols used by `kOfxPropKeySym`; the C header calls them `kOfxKey_*`.
+OfxKeySym :: enum c.int {
+	Unknown           = 0x0,
+	BackSpace         = 0xFF08,
+	Tab               = 0xFF09,
+	Linefeed          = 0xFF0A,
+	Clear             = 0xFF0B,
+	Return            = 0xFF0D,
+	Pause             = 0xFF13,
+	Scroll_Lock       = 0xFF14,
+	Sys_Req           = 0xFF15,
+	Escape            = 0xFF1B,
+	Delete            = 0xFFFF,
+	Multi_key         = 0xFF20,
+	SingleCandidate   = 0xFF3C,
+	MultipleCandidate = 0xFF3D,
+	PreviousCandidate = 0xFF3E,
+	Kanji             = 0xFF21,
+	Muhenkan          = 0xFF22,
+	Henkan_Mode       = 0xFF23,
+	Henkan            = 0xFF23,
+	Romaji            = 0xFF24,
+	Hiragana          = 0xFF25,
+	Katakana          = 0xFF26,
+	Hiragana_Katakana = 0xFF27,
+	Zenkaku           = 0xFF28,
+	Hankaku           = 0xFF29,
+	Zenkaku_Hankaku   = 0xFF2A,
+	Touroku           = 0xFF2B,
+	Massyo            = 0xFF2C,
+	Kana_Lock         = 0xFF2D,
+	Kana_Shift        = 0xFF2E,
+	Eisu_Shift        = 0xFF2F,
+	Eisu_toggle       = 0xFF30,
+	Zen_Koho          = 0xFF3D,
+	Mae_Koho          = 0xFF3E,
+	Home              = 0xFF50,
+	Left              = 0xFF51,
+	Up                = 0xFF52,
+	Right             = 0xFF53,
+	Down              = 0xFF54,
+	Prior             = 0xFF55,
+	Page_Up           = 0xFF55,
+	Next              = 0xFF56,
+	Page_Down         = 0xFF56,
+	End               = 0xFF57,
+	Begin             = 0xFF58,
+	Select            = 0xFF60,
+	Print             = 0xFF61,
+	Execute           = 0xFF62,
+	Insert            = 0xFF63,
+	Undo              = 0xFF65,
+	Redo              = 0xFF66,
+	Menu              = 0xFF67,
+	Find              = 0xFF68,
+	Cancel            = 0xFF69,
+	Help              = 0xFF6A,
+	Break             = 0xFF6B,
+	Mode_switch       = 0xFF7E,
+	script_switch     = 0xFF7E,
+	Num_Lock          = 0xFF7F,
+	KP_Space          = 0xFF80,
+	KP_Tab            = 0xFF89,
+	KP_Enter          = 0xFF8D,
+	KP_F1             = 0xFF91,
+	KP_F2             = 0xFF92,
+	KP_F3             = 0xFF93,
+	KP_F4             = 0xFF94,
+	KP_Home           = 0xFF95,
+	KP_Left           = 0xFF96,
+	KP_Up             = 0xFF97,
+	KP_Right          = 0xFF98,
+	KP_Down           = 0xFF99,
+	KP_Prior          = 0xFF9A,
+	KP_Page_Up        = 0xFF9A,
+	KP_Next           = 0xFF9B,
+	KP_Page_Down      = 0xFF9B,
+	KP_End            = 0xFF9C,
+	KP_Begin          = 0xFF9D,
+	KP_Insert         = 0xFF9E,
+	KP_Delete         = 0xFF9F,
+	KP_Equal          = 0xFFBD,
+	KP_Multiply       = 0xFFAA,
+	KP_Add            = 0xFFAB,
+	KP_Separator      = 0xFFAC,
+	KP_Subtract       = 0xFFAD,
+	KP_Decimal        = 0xFFAE,
+	KP_Divide         = 0xFFAF,
+	KP_0              = 0xFFB0,
+	KP_1              = 0xFFB1,
+	KP_2              = 0xFFB2,
+	KP_3              = 0xFFB3,
+	KP_4              = 0xFFB4,
+	KP_5              = 0xFFB5,
+	KP_6              = 0xFFB6,
+	KP_7              = 0xFFB7,
+	KP_8              = 0xFFB8,
+	KP_9              = 0xFFB9,
+	F1                = 0xFFBE,
+	F2                = 0xFFBF,
+	F3                = 0xFFC0,
+	F4                = 0xFFC1,
+	F5                = 0xFFC2,
+	F6                = 0xFFC3,
+	F7                = 0xFFC4,
+	F8                = 0xFFC5,
+	F9                = 0xFFC6,
+	F10               = 0xFFC7,
+	F11               = 0xFFC8,
+	L1                = 0xFFC8,
+	F12               = 0xFFC9,
+	L2                = 0xFFC9,
+	F13               = 0xFFCA,
+	L3                = 0xFFCA,
+	F14               = 0xFFCB,
+	L4                = 0xFFCB,
+	F15               = 0xFFCC,
+	L5                = 0xFFCC,
+	F16               = 0xFFCD,
+	L6                = 0xFFCD,
+	F17               = 0xFFCE,
+	L7                = 0xFFCE,
+	F18               = 0xFFCF,
+	L8                = 0xFFCF,
+	F19               = 0xFFD0,
+	L9                = 0xFFD0,
+	F20               = 0xFFD1,
+	L10               = 0xFFD1,
+	F21               = 0xFFD2,
+	R1                = 0xFFD2,
+	F22               = 0xFFD3,
+	R2                = 0xFFD3,
+	F23               = 0xFFD4,
+	R3                = 0xFFD4,
+	F24               = 0xFFD5,
+	R4                = 0xFFD5,
+	F25               = 0xFFD6,
+	R5                = 0xFFD6,
+	F26               = 0xFFD7,
+	R6                = 0xFFD7,
+	F27               = 0xFFD8,
+	R7                = 0xFFD8,
+	F28               = 0xFFD9,
+	R8                = 0xFFD9,
+	F29               = 0xFFDA,
+	R9                = 0xFFDA,
+	F30               = 0xFFDB,
+	R10               = 0xFFDB,
+	F31               = 0xFFDC,
+	R11               = 0xFFDC,
+	F32               = 0xFFDD,
+	R12               = 0xFFDD,
+	F33               = 0xFFDE,
+	R13               = 0xFFDE,
+	F34               = 0xFFDF,
+	R14               = 0xFFDF,
+	F35               = 0xFFE0,
+	R15               = 0xFFE0,
+	Shift_L           = 0xFFE1,
+	Shift_R           = 0xFFE2,
+	Control_L         = 0xFFE3,
+	Control_R         = 0xFFE4,
+	Caps_Lock         = 0xFFE5,
+	Shift_Lock        = 0xFFE6,
+	Meta_L            = 0xFFE7,
+	Meta_R            = 0xFFE8,
+	Alt_L             = 0xFFE9,
+	Alt_R             = 0xFFEA,
+	Super_L           = 0xFFEB,
+	Super_R           = 0xFFEC,
+	Hyper_L           = 0xFFED,
+	Hyper_R           = 0xFFEE,
+	space             = 0x020,
+	exclam            = 0x021,
+	quotedbl          = 0x022,
+	numbersign        = 0x023,
+	dollar            = 0x024,
+	percent           = 0x025,
+	ampersand         = 0x026,
+	apostrophe        = 0x027,
+	quoteright        = 0x027,
+	parenleft         = 0x028,
+	parenright        = 0x029,
+	asterisk          = 0x02a,
+	plus              = 0x02b,
+	comma             = 0x02c,
+	minus             = 0x02d,
+	period            = 0x02e,
+	slash             = 0x02f,
+	Digit0            = 0x030,
+	Digit1            = 0x031,
+	Digit2            = 0x032,
+	Digit3            = 0x033,
+	Digit4            = 0x034,
+	Digit5            = 0x035,
+	Digit6            = 0x036,
+	Digit7            = 0x037,
+	Digit8            = 0x038,
+	Digit9            = 0x039,
+	colon             = 0x03a,
+	semicolon         = 0x03b,
+	less              = 0x03c,
+	equal             = 0x03d,
+	greater           = 0x03e,
+	question          = 0x03f,
+	at                = 0x040,
+	A                 = 0x041,
+	B                 = 0x042,
+	C                 = 0x043,
+	D                 = 0x044,
+	E                 = 0x045,
+	F                 = 0x046,
+	G                 = 0x047,
+	H                 = 0x048,
+	I                 = 0x049,
+	J                 = 0x04a,
+	K                 = 0x04b,
+	L                 = 0x04c,
+	M                 = 0x04d,
+	N                 = 0x04e,
+	O                 = 0x04f,
+	P                 = 0x050,
+	Q                 = 0x051,
+	R                 = 0x052,
+	S                 = 0x053,
+	T                 = 0x054,
+	U                 = 0x055,
+	V                 = 0x056,
+	W                 = 0x057,
+	X                 = 0x058,
+	Y                 = 0x059,
+	Z                 = 0x05a,
+	bracketleft       = 0x05b,
+	backslash         = 0x05c,
+	bracketright      = 0x05d,
+	asciicircum       = 0x05e,
+	underscore        = 0x05f,
+	grave             = 0x060,
+	quoteleft         = 0x060,
+	a                 = 0x061,
+	b                 = 0x062,
+	c                 = 0x063,
+	d                 = 0x064,
+	e                 = 0x065,
+	f                 = 0x066,
+	g                 = 0x067,
+	h                 = 0x068,
+	i                 = 0x069,
+	j                 = 0x06a,
+	k                 = 0x06b,
+	l                 = 0x06c,
+	m                 = 0x06d,
+	n                 = 0x06e,
+	o                 = 0x06f,
+	p                 = 0x070,
+	q                 = 0x071,
+	r                 = 0x072,
+	s                 = 0x073,
+	t                 = 0x074,
+	u                 = 0x075,
+	v                 = 0x076,
+	w                 = 0x077,
+	x                 = 0x078,
+	y                 = 0x079,
+	z                 = 0x07a,
+	braceleft         = 0x07b,
+	bar               = 0x07c,
+	braceright        = 0x07d,
+	asciitilde        = 0x07e,
+	nobreakspace      = 0x0a0,
+	exclamdown        = 0x0a1,
+	cent              = 0x0a2,
+	sterling          = 0x0a3,
+	currency          = 0x0a4,
+	yen               = 0x0a5,
+	brokenbar         = 0x0a6,
+	section           = 0x0a7,
+	diaeresis         = 0x0a8,
+	copyright         = 0x0a9,
+	ordfeminine       = 0x0aa,
+	guillemotleft     = 0x0ab,
+	notsign           = 0x0ac,
+	hyphen            = 0x0ad,
+	registered        = 0x0ae,
+	macron            = 0x0af,
+	degree            = 0x0b0,
+	plusminus         = 0x0b1,
+	twosuperior       = 0x0b2,
+	threesuperior     = 0x0b3,
+	acute             = 0x0b4,
+	mu                = 0x0b5,
+	paragraph         = 0x0b6,
+	periodcentered    = 0x0b7,
+	cedilla           = 0x0b8,
+	onesuperior       = 0x0b9,
+	masculine         = 0x0ba,
+	guillemotright    = 0x0bb,
+	onequarter        = 0x0bc,
+	onehalf           = 0x0bd,
+	threequarters     = 0x0be,
+	questiondown      = 0x0bf,
+	Agrave            = 0x0c0,
+	Aacute            = 0x0c1,
+	Acircumflex       = 0x0c2,
+	Atilde            = 0x0c3,
+	Adiaeresis        = 0x0c4,
+	Aring             = 0x0c5,
+	AE                = 0x0c6,
+	Ccedilla          = 0x0c7,
+	Egrave            = 0x0c8,
+	Eacute            = 0x0c9,
+	Ecircumflex       = 0x0ca,
+	Ediaeresis        = 0x0cb,
+	Igrave            = 0x0cc,
+	Iacute            = 0x0cd,
+	Icircumflex       = 0x0ce,
+	Idiaeresis        = 0x0cf,
+	ETH               = 0x0d0,
+	Eth               = 0x0d0,
+	Ntilde            = 0x0d1,
+	Ograve            = 0x0d2,
+	Oacute            = 0x0d3,
+	Ocircumflex       = 0x0d4,
+	Otilde            = 0x0d5,
+	Odiaeresis        = 0x0d6,
+	multiply          = 0x0d7,
+	Ooblique          = 0x0d8,
+	Ugrave            = 0x0d9,
+	Uacute            = 0x0da,
+	Ucircumflex       = 0x0db,
+	Udiaeresis        = 0x0dc,
+	Yacute            = 0x0dd,
+	THORN             = 0x0de,
+	ssharp            = 0x0df,
+	agrave            = 0x0e0,
+	aacute            = 0x0e1,
+	acircumflex       = 0x0e2,
+	atilde            = 0x0e3,
+	adiaeresis        = 0x0e4,
+	aring             = 0x0e5,
+	ae                = 0x0e6,
+	ccedilla          = 0x0e7,
+	egrave            = 0x0e8,
+	eacute            = 0x0e9,
+	ecircumflex       = 0x0ea,
+	ediaeresis        = 0x0eb,
+	igrave            = 0x0ec,
+	iacute            = 0x0ed,
+	icircumflex       = 0x0ee,
+	idiaeresis        = 0x0ef,
+	eth               = 0x0f0,
+	ntilde            = 0x0f1,
+	ograve            = 0x0f2,
+	oacute            = 0x0f3,
+	ocircumflex       = 0x0f4,
+	otilde            = 0x0f5,
+	odiaeresis        = 0x0f6,
+	division          = 0x0f7,
+	oslash            = 0x0f8,
+	ugrave            = 0x0f9,
+	uacute            = 0x0fa,
+	ucircumflex       = 0x0fb,
+	udiaeresis        = 0x0fc,
+	yacute            = 0x0fd,
+	thorn             = 0x0fe,
+	ydiaeresis        = 0x0ff,
+}
+
+kOfxKey_Unknown           :: OfxKeySym.Unknown
+kOfxKey_BackSpace         :: OfxKeySym.BackSpace
+kOfxKey_Tab               :: OfxKeySym.Tab
+kOfxKey_Linefeed          :: OfxKeySym.Linefeed
+kOfxKey_Clear             :: OfxKeySym.Clear
+kOfxKey_Return            :: OfxKeySym.Return
+kOfxKey_Pause             :: OfxKeySym.Pause
+kOfxKey_Scroll_Lock       :: OfxKeySym.Scroll_Lock
+kOfxKey_Sys_Req           :: OfxKeySym.Sys_Req
+kOfxKey_Escape            :: OfxKeySym.Escape
+kOfxKey_Delete            :: OfxKeySym.Delete
+kOfxKey_Multi_key         :: OfxKeySym.Multi_key
+kOfxKey_SingleCandidate   :: OfxKeySym.SingleCandidate
+kOfxKey_MultipleCandidate :: OfxKeySym.MultipleCandidate
+kOfxKey_PreviousCandidate :: OfxKeySym.PreviousCandidate
+kOfxKey_Kanji             :: OfxKeySym.Kanji
+kOfxKey_Muhenkan          :: OfxKeySym.Muhenkan
+kOfxKey_Henkan_Mode       :: OfxKeySym.Henkan_Mode
+kOfxKey_Henkan            :: OfxKeySym.Henkan
+kOfxKey_Romaji            :: OfxKeySym.Romaji
+kOfxKey_Hiragana          :: OfxKeySym.Hiragana
+kOfxKey_Katakana          :: OfxKeySym.Katakana
+kOfxKey_Hiragana_Katakana :: OfxKeySym.Hiragana_Katakana
+kOfxKey_Zenkaku           :: OfxKeySym.Zenkaku
+kOfxKey_Hankaku           :: OfxKeySym.Hankaku
+kOfxKey_Zenkaku_Hankaku   :: OfxKeySym.Zenkaku_Hankaku
+kOfxKey_Touroku           :: OfxKeySym.Touroku
+kOfxKey_Massyo            :: OfxKeySym.Massyo
+kOfxKey_Kana_Lock         :: OfxKeySym.Kana_Lock
+kOfxKey_Kana_Shift        :: OfxKeySym.Kana_Shift
+kOfxKey_Eisu_Shift        :: OfxKeySym.Eisu_Shift
+kOfxKey_Eisu_toggle       :: OfxKeySym.Eisu_toggle
+kOfxKey_Zen_Koho          :: OfxKeySym.Zen_Koho
+kOfxKey_Mae_Koho          :: OfxKeySym.Mae_Koho
+kOfxKey_Home              :: OfxKeySym.Home
+kOfxKey_Left              :: OfxKeySym.Left
+kOfxKey_Up                :: OfxKeySym.Up
+kOfxKey_Right             :: OfxKeySym.Right
+kOfxKey_Down              :: OfxKeySym.Down
+kOfxKey_Prior             :: OfxKeySym.Prior
+kOfxKey_Page_Up           :: OfxKeySym.Page_Up
+kOfxKey_Next              :: OfxKeySym.Next
+kOfxKey_Page_Down         :: OfxKeySym.Page_Down
+kOfxKey_End               :: OfxKeySym.End
+kOfxKey_Begin             :: OfxKeySym.Begin
+kOfxKey_Select            :: OfxKeySym.Select
+kOfxKey_Print             :: OfxKeySym.Print
+kOfxKey_Execute           :: OfxKeySym.Execute
+kOfxKey_Insert            :: OfxKeySym.Insert
+kOfxKey_Undo              :: OfxKeySym.Undo
+kOfxKey_Redo              :: OfxKeySym.Redo
+kOfxKey_Menu              :: OfxKeySym.Menu
+kOfxKey_Find              :: OfxKeySym.Find
+kOfxKey_Cancel            :: OfxKeySym.Cancel
+kOfxKey_Help              :: OfxKeySym.Help
+kOfxKey_Break             :: OfxKeySym.Break
+kOfxKey_Mode_switch       :: OfxKeySym.Mode_switch
+kOfxKey_script_switch     :: OfxKeySym.script_switch
+kOfxKey_Num_Lock          :: OfxKeySym.Num_Lock
+kOfxKey_KP_Space          :: OfxKeySym.KP_Space
+kOfxKey_KP_Tab            :: OfxKeySym.KP_Tab
+kOfxKey_KP_Enter          :: OfxKeySym.KP_Enter
+kOfxKey_KP_F1             :: OfxKeySym.KP_F1
+kOfxKey_KP_F2             :: OfxKeySym.KP_F2
+kOfxKey_KP_F3             :: OfxKeySym.KP_F3
+kOfxKey_KP_F4             :: OfxKeySym.KP_F4
+kOfxKey_KP_Home           :: OfxKeySym.KP_Home
+kOfxKey_KP_Left           :: OfxKeySym.KP_Left
+kOfxKey_KP_Up             :: OfxKeySym.KP_Up
+kOfxKey_KP_Right          :: OfxKeySym.KP_Right
+kOfxKey_KP_Down           :: OfxKeySym.KP_Down
+kOfxKey_KP_Prior          :: OfxKeySym.KP_Prior
+kOfxKey_KP_Page_Up        :: OfxKeySym.KP_Page_Up
+kOfxKey_KP_Next           :: OfxKeySym.KP_Next
+kOfxKey_KP_Page_Down      :: OfxKeySym.KP_Page_Down
+kOfxKey_KP_End            :: OfxKeySym.KP_End
+kOfxKey_KP_Begin          :: OfxKeySym.KP_Begin
+kOfxKey_KP_Insert         :: OfxKeySym.KP_Insert
+kOfxKey_KP_Delete         :: OfxKeySym.KP_Delete
+kOfxKey_KP_Equal          :: OfxKeySym.KP_Equal
+kOfxKey_KP_Multiply       :: OfxKeySym.KP_Multiply
+kOfxKey_KP_Add            :: OfxKeySym.KP_Add
+kOfxKey_KP_Separator      :: OfxKeySym.KP_Separator
+kOfxKey_KP_Subtract       :: OfxKeySym.KP_Subtract
+kOfxKey_KP_Decimal        :: OfxKeySym.KP_Decimal
+kOfxKey_KP_Divide         :: OfxKeySym.KP_Divide
+kOfxKey_KP_0              :: OfxKeySym.KP_0
+kOfxKey_KP_1              :: OfxKeySym.KP_1
+kOfxKey_KP_2              :: OfxKeySym.KP_2
+kOfxKey_KP_3              :: OfxKeySym.KP_3
+kOfxKey_KP_4              :: OfxKeySym.KP_4
+kOfxKey_KP_5              :: OfxKeySym.KP_5
+kOfxKey_KP_6              :: OfxKeySym.KP_6
+kOfxKey_KP_7              :: OfxKeySym.KP_7
+kOfxKey_KP_8              :: OfxKeySym.KP_8
+kOfxKey_KP_9              :: OfxKeySym.KP_9
+kOfxKey_F1                :: OfxKeySym.F1
+kOfxKey_F2                :: OfxKeySym.F2
+kOfxKey_F3                :: OfxKeySym.F3
+kOfxKey_F4                :: OfxKeySym.F4
+kOfxKey_F5                :: OfxKeySym.F5
+kOfxKey_F6                :: OfxKeySym.F6
+kOfxKey_F7                :: OfxKeySym.F7
+kOfxKey_F8                :: OfxKeySym.F8
+kOfxKey_F9                :: OfxKeySym.F9
+kOfxKey_F10               :: OfxKeySym.F10
+kOfxKey_F11               :: OfxKeySym.F11
+kOfxKey_L1                :: OfxKeySym.L1
+kOfxKey_F12               :: OfxKeySym.F12
+kOfxKey_L2                :: OfxKeySym.L2
+kOfxKey_F13               :: OfxKeySym.F13
+kOfxKey_L3                :: OfxKeySym.L3
+kOfxKey_F14               :: OfxKeySym.F14
+kOfxKey_L4                :: OfxKeySym.L4
+kOfxKey_F15               :: OfxKeySym.F15
+kOfxKey_L5                :: OfxKeySym.L5
+kOfxKey_F16               :: OfxKeySym.F16
+kOfxKey_L6                :: OfxKeySym.L6
+kOfxKey_F17               :: OfxKeySym.F17
+kOfxKey_L7                :: OfxKeySym.L7
+kOfxKey_F18               :: OfxKeySym.F18
+kOfxKey_L8                :: OfxKeySym.L8
+kOfxKey_F19               :: OfxKeySym.F19
+kOfxKey_L9                :: OfxKeySym.L9
+kOfxKey_F20               :: OfxKeySym.F20
+kOfxKey_L10               :: OfxKeySym.L10
+kOfxKey_F21               :: OfxKeySym.F21
+kOfxKey_R1                :: OfxKeySym.R1
+kOfxKey_F22               :: OfxKeySym.F22
+kOfxKey_R2                :: OfxKeySym.R2
+kOfxKey_F23               :: OfxKeySym.F23
+kOfxKey_R3                :: OfxKeySym.R3
+kOfxKey_F24               :: OfxKeySym.F24
+kOfxKey_R4                :: OfxKeySym.R4
+kOfxKey_F25               :: OfxKeySym.F25
+kOfxKey_R5                :: OfxKeySym.R5
+kOfxKey_F26               :: OfxKeySym.F26
+kOfxKey_R6                :: OfxKeySym.R6
+kOfxKey_F27               :: OfxKeySym.F27
+kOfxKey_R7                :: OfxKeySym.R7
+kOfxKey_F28               :: OfxKeySym.F28
+kOfxKey_R8                :: OfxKeySym.R8
+kOfxKey_F29               :: OfxKeySym.F29
+kOfxKey_R9                :: OfxKeySym.R9
+kOfxKey_F30               :: OfxKeySym.F30
+kOfxKey_R10               :: OfxKeySym.R10
+kOfxKey_F31               :: OfxKeySym.F31
+kOfxKey_R11               :: OfxKeySym.R11
+kOfxKey_F32               :: OfxKeySym.F32
+kOfxKey_R12               :: OfxKeySym.R12
+kOfxKey_F33               :: OfxKeySym.F33
+kOfxKey_R13               :: OfxKeySym.R13
+kOfxKey_F34               :: OfxKeySym.F34
+kOfxKey_R14               :: OfxKeySym.R14
+kOfxKey_F35               :: OfxKeySym.F35
+kOfxKey_R15               :: OfxKeySym.R15
+kOfxKey_Shift_L           :: OfxKeySym.Shift_L
+kOfxKey_Shift_R           :: OfxKeySym.Shift_R
+kOfxKey_Control_L         :: OfxKeySym.Control_L
+kOfxKey_Control_R         :: OfxKeySym.Control_R
+kOfxKey_Caps_Lock         :: OfxKeySym.Caps_Lock
+kOfxKey_Shift_Lock        :: OfxKeySym.Shift_Lock
+kOfxKey_Meta_L            :: OfxKeySym.Meta_L
+kOfxKey_Meta_R            :: OfxKeySym.Meta_R
+kOfxKey_Alt_L             :: OfxKeySym.Alt_L
+kOfxKey_Alt_R             :: OfxKeySym.Alt_R
+kOfxKey_Super_L           :: OfxKeySym.Super_L
+kOfxKey_Super_R           :: OfxKeySym.Super_R
+kOfxKey_Hyper_L           :: OfxKeySym.Hyper_L
+kOfxKey_Hyper_R           :: OfxKeySym.Hyper_R
+kOfxKey_space             :: OfxKeySym.space
+kOfxKey_exclam            :: OfxKeySym.exclam
+kOfxKey_quotedbl          :: OfxKeySym.quotedbl
+kOfxKey_numbersign        :: OfxKeySym.numbersign
+kOfxKey_dollar            :: OfxKeySym.dollar
+kOfxKey_percent           :: OfxKeySym.percent
+kOfxKey_ampersand         :: OfxKeySym.ampersand
+kOfxKey_apostrophe        :: OfxKeySym.apostrophe
+kOfxKey_quoteright        :: OfxKeySym.quoteright
+kOfxKey_parenleft         :: OfxKeySym.parenleft
+kOfxKey_parenright        :: OfxKeySym.parenright
+kOfxKey_asterisk          :: OfxKeySym.asterisk
+kOfxKey_plus              :: OfxKeySym.plus
+kOfxKey_comma             :: OfxKeySym.comma
+kOfxKey_minus             :: OfxKeySym.minus
+kOfxKey_period            :: OfxKeySym.period
+kOfxKey_slash             :: OfxKeySym.slash
+kOfxKey_0                 :: OfxKeySym.Digit0
+kOfxKey_1                 :: OfxKeySym.Digit1
+kOfxKey_2                 :: OfxKeySym.Digit2
+kOfxKey_3                 :: OfxKeySym.Digit3
+kOfxKey_4                 :: OfxKeySym.Digit4
+kOfxKey_5                 :: OfxKeySym.Digit5
+kOfxKey_6                 :: OfxKeySym.Digit6
+kOfxKey_7                 :: OfxKeySym.Digit7
+kOfxKey_8                 :: OfxKeySym.Digit8
+kOfxKey_9                 :: OfxKeySym.Digit9
+kOfxKey_colon             :: OfxKeySym.colon
+kOfxKey_semicolon         :: OfxKeySym.semicolon
+kOfxKey_less              :: OfxKeySym.less
+kOfxKey_equal             :: OfxKeySym.equal
+kOfxKey_greater           :: OfxKeySym.greater
+kOfxKey_question          :: OfxKeySym.question
+kOfxKey_at                :: OfxKeySym.at
+kOfxKey_A                 :: OfxKeySym.A
+kOfxKey_B                 :: OfxKeySym.B
+kOfxKey_C                 :: OfxKeySym.C
+kOfxKey_D                 :: OfxKeySym.D
+kOfxKey_E                 :: OfxKeySym.E
+kOfxKey_F                 :: OfxKeySym.F
+kOfxKey_G                 :: OfxKeySym.G
+kOfxKey_H                 :: OfxKeySym.H
+kOfxKey_I                 :: OfxKeySym.I
+kOfxKey_J                 :: OfxKeySym.J
+kOfxKey_K                 :: OfxKeySym.K
+kOfxKey_L                 :: OfxKeySym.L
+kOfxKey_M                 :: OfxKeySym.M
+kOfxKey_N                 :: OfxKeySym.N
+kOfxKey_O                 :: OfxKeySym.O
+kOfxKey_P                 :: OfxKeySym.P
+kOfxKey_Q                 :: OfxKeySym.Q
+kOfxKey_R                 :: OfxKeySym.R
+kOfxKey_S                 :: OfxKeySym.S
+kOfxKey_T                 :: OfxKeySym.T
+kOfxKey_U                 :: OfxKeySym.U
+kOfxKey_V                 :: OfxKeySym.V
+kOfxKey_W                 :: OfxKeySym.W
+kOfxKey_X                 :: OfxKeySym.X
+kOfxKey_Y                 :: OfxKeySym.Y
+kOfxKey_Z                 :: OfxKeySym.Z
+kOfxKey_bracketleft       :: OfxKeySym.bracketleft
+kOfxKey_backslash         :: OfxKeySym.backslash
+kOfxKey_bracketright      :: OfxKeySym.bracketright
+kOfxKey_asciicircum       :: OfxKeySym.asciicircum
+kOfxKey_underscore        :: OfxKeySym.underscore
+kOfxKey_grave             :: OfxKeySym.grave
+kOfxKey_quoteleft         :: OfxKeySym.quoteleft
+kOfxKey_a                 :: OfxKeySym.a
+kOfxKey_b                 :: OfxKeySym.b
+kOfxKey_c                 :: OfxKeySym.c
+kOfxKey_d                 :: OfxKeySym.d
+kOfxKey_e                 :: OfxKeySym.e
+kOfxKey_f                 :: OfxKeySym.f
+kOfxKey_g                 :: OfxKeySym.g
+kOfxKey_h                 :: OfxKeySym.h
+kOfxKey_i                 :: OfxKeySym.i
+kOfxKey_j                 :: OfxKeySym.j
+kOfxKey_k                 :: OfxKeySym.k
+kOfxKey_l                 :: OfxKeySym.l
+kOfxKey_m                 :: OfxKeySym.m
+kOfxKey_n                 :: OfxKeySym.n
+kOfxKey_o                 :: OfxKeySym.o
+kOfxKey_p                 :: OfxKeySym.p
+kOfxKey_q                 :: OfxKeySym.q
+kOfxKey_r                 :: OfxKeySym.r
+kOfxKey_s                 :: OfxKeySym.s
+kOfxKey_t                 :: OfxKeySym.t
+kOfxKey_u                 :: OfxKeySym.u
+kOfxKey_v                 :: OfxKeySym.v
+kOfxKey_w                 :: OfxKeySym.w
+kOfxKey_x                 :: OfxKeySym.x
+kOfxKey_y                 :: OfxKeySym.y
+kOfxKey_z                 :: OfxKeySym.z
+kOfxKey_braceleft         :: OfxKeySym.braceleft
+kOfxKey_bar               :: OfxKeySym.bar
+kOfxKey_braceright        :: OfxKeySym.braceright
+kOfxKey_asciitilde        :: OfxKeySym.asciitilde
+kOfxKey_nobreakspace      :: OfxKeySym.nobreakspace
+kOfxKey_exclamdown        :: OfxKeySym.exclamdown
+kOfxKey_cent              :: OfxKeySym.cent
+kOfxKey_sterling          :: OfxKeySym.sterling
+kOfxKey_currency          :: OfxKeySym.currency
+kOfxKey_yen               :: OfxKeySym.yen
+kOfxKey_brokenbar         :: OfxKeySym.brokenbar
+kOfxKey_section           :: OfxKeySym.section
+kOfxKey_diaeresis         :: OfxKeySym.diaeresis
+kOfxKey_copyright         :: OfxKeySym.copyright
+kOfxKey_ordfeminine       :: OfxKeySym.ordfeminine
+kOfxKey_guillemotleft     :: OfxKeySym.guillemotleft
+kOfxKey_notsign           :: OfxKeySym.notsign
+kOfxKey_hyphen            :: OfxKeySym.hyphen
+kOfxKey_registered        :: OfxKeySym.registered
+kOfxKey_macron            :: OfxKeySym.macron
+kOfxKey_degree            :: OfxKeySym.degree
+kOfxKey_plusminus         :: OfxKeySym.plusminus
+kOfxKey_twosuperior       :: OfxKeySym.twosuperior
+kOfxKey_threesuperior     :: OfxKeySym.threesuperior
+kOfxKey_acute             :: OfxKeySym.acute
+kOfxKey_mu                :: OfxKeySym.mu
+kOfxKey_paragraph         :: OfxKeySym.paragraph
+kOfxKey_periodcentered    :: OfxKeySym.periodcentered
+kOfxKey_cedilla           :: OfxKeySym.cedilla
+kOfxKey_onesuperior       :: OfxKeySym.onesuperior
+kOfxKey_masculine         :: OfxKeySym.masculine
+kOfxKey_guillemotright    :: OfxKeySym.guillemotright
+kOfxKey_onequarter        :: OfxKeySym.onequarter
+kOfxKey_onehalf           :: OfxKeySym.onehalf
+kOfxKey_threequarters     :: OfxKeySym.threequarters
+kOfxKey_questiondown      :: OfxKeySym.questiondown
+kOfxKey_Agrave            :: OfxKeySym.Agrave
+kOfxKey_Aacute            :: OfxKeySym.Aacute
+kOfxKey_Acircumflex       :: OfxKeySym.Acircumflex
+kOfxKey_Atilde            :: OfxKeySym.Atilde
+kOfxKey_Adiaeresis        :: OfxKeySym.Adiaeresis
+kOfxKey_Aring             :: OfxKeySym.Aring
+kOfxKey_AE                :: OfxKeySym.AE
+kOfxKey_Ccedilla          :: OfxKeySym.Ccedilla
+kOfxKey_Egrave            :: OfxKeySym.Egrave
+kOfxKey_Eacute            :: OfxKeySym.Eacute
+kOfxKey_Ecircumflex       :: OfxKeySym.Ecircumflex
+kOfxKey_Ediaeresis        :: OfxKeySym.Ediaeresis
+kOfxKey_Igrave            :: OfxKeySym.Igrave
+kOfxKey_Iacute            :: OfxKeySym.Iacute
+kOfxKey_Icircumflex       :: OfxKeySym.Icircumflex
+kOfxKey_Idiaeresis        :: OfxKeySym.Idiaeresis
+kOfxKey_ETH               :: OfxKeySym.ETH
+kOfxKey_Eth               :: OfxKeySym.Eth
+kOfxKey_Ntilde            :: OfxKeySym.Ntilde
+kOfxKey_Ograve            :: OfxKeySym.Ograve
+kOfxKey_Oacute            :: OfxKeySym.Oacute
+kOfxKey_Ocircumflex       :: OfxKeySym.Ocircumflex
+kOfxKey_Otilde            :: OfxKeySym.Otilde
+kOfxKey_Odiaeresis        :: OfxKeySym.Odiaeresis
+kOfxKey_multiply          :: OfxKeySym.multiply
+kOfxKey_Ooblique          :: OfxKeySym.Ooblique
+kOfxKey_Ugrave            :: OfxKeySym.Ugrave
+kOfxKey_Uacute            :: OfxKeySym.Uacute
+kOfxKey_Ucircumflex       :: OfxKeySym.Ucircumflex
+kOfxKey_Udiaeresis        :: OfxKeySym.Udiaeresis
+kOfxKey_Yacute            :: OfxKeySym.Yacute
+kOfxKey_THORN             :: OfxKeySym.THORN
+kOfxKey_ssharp            :: OfxKeySym.ssharp
+kOfxKey_agrave            :: OfxKeySym.agrave
+kOfxKey_aacute            :: OfxKeySym.aacute
+kOfxKey_acircumflex       :: OfxKeySym.acircumflex
+kOfxKey_atilde            :: OfxKeySym.atilde
+kOfxKey_adiaeresis        :: OfxKeySym.adiaeresis
+kOfxKey_aring             :: OfxKeySym.aring
+kOfxKey_ae                :: OfxKeySym.ae
+kOfxKey_ccedilla          :: OfxKeySym.ccedilla
+kOfxKey_egrave            :: OfxKeySym.egrave
+kOfxKey_eacute            :: OfxKeySym.eacute
+kOfxKey_ecircumflex       :: OfxKeySym.ecircumflex
+kOfxKey_ediaeresis        :: OfxKeySym.ediaeresis
+kOfxKey_igrave            :: OfxKeySym.igrave
+kOfxKey_iacute            :: OfxKeySym.iacute
+kOfxKey_icircumflex       :: OfxKeySym.icircumflex
+kOfxKey_idiaeresis        :: OfxKeySym.idiaeresis
+kOfxKey_eth               :: OfxKeySym.eth
+kOfxKey_ntilde            :: OfxKeySym.ntilde
+kOfxKey_ograve            :: OfxKeySym.ograve
+kOfxKey_oacute            :: OfxKeySym.oacute
+kOfxKey_ocircumflex       :: OfxKeySym.ocircumflex
+kOfxKey_otilde            :: OfxKeySym.otilde
+kOfxKey_odiaeresis        :: OfxKeySym.odiaeresis
+kOfxKey_division          :: OfxKeySym.division
+kOfxKey_oslash            :: OfxKeySym.oslash
+kOfxKey_ugrave            :: OfxKeySym.ugrave
+kOfxKey_uacute            :: OfxKeySym.uacute
+kOfxKey_ucircumflex       :: OfxKeySym.ucircumflex
+kOfxKey_udiaeresis        :: OfxKeySym.udiaeresis
+kOfxKey_yacute            :: OfxKeySym.yacute
+kOfxKey_thorn             :: OfxKeySym.thorn
+kOfxKey_ydiaeresis        :: OfxKeySym.ydiaeresis
